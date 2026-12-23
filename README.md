@@ -1,6 +1,6 @@
 # Toolbelt
 
-A macOS menu bar app that collects small tools. It has a shelf (a Dropover replacement)
+A macOS menu bar app that collects small tools. It has a drag-and-drop shelf
 and Keep Awake.
 
 ## Install
