@@ -3,6 +3,12 @@
 A macOS menu bar app that collects small tools. It has a shelf (a Dropover replacement)
 and Keep Awake.
 
+## Install
+
+Download the zip from [Releases](https://github.com/Indanera/Toolbelt/releases), unzip it and move
+`Toolbelt.app` to Applications. Needs macOS 14 or later on Apple silicon. The app is not notarized, so macOS
+blocks the first launch: allow it in System Settings > Privacy & Security > Open Anyway.
+
 ## Shelf
 
 - Drag something and shake the pointer: a shelf opens beside it. Drop files, folders, images, links or text.
@@ -35,3 +41,7 @@ Needs only the Xcode Command Line Tools.
 
 Implement `Tool` (`Sources/Toolbelt/App/Tool.swift`): `start`, `stop` and its menu items. Then add it to
 `tools` in `AppDelegate`. Logic that can be tested without UI goes to `ToolbeltCore`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
