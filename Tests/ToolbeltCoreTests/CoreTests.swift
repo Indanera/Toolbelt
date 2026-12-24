@@ -118,3 +118,18 @@ private func shakes(strokes: Int, length: CGFloat, strokeTime: Double) -> Bool {
     storage.removeOrphans(keeping: [], olderThan: 0)
     #expect(FileManager.default.fileExists(atPath: file.path))
 }
+
+@Test func globeTapIsRecognised() {
+    func taps(_ inputs: [(GlobeTapDetector.Input, Double)]) -> Int {
+        var detector = GlobeTapDetector()
+        return inputs.filter { detector.handle($0.0, at: $0.1) }.count
+    }
+    let down = GlobeTapDetector.Input.globeDown(otherModifiers: false)
+    #expect(taps([(down, 0), (.globeUp, 0.1)]) == 1)
+    #expect(taps([(down, 0), (.globeUp, 0.1), (down, 0.2), (.globeUp, 0.3)]) == 2)
+    #expect(taps([(.other, 0), (down, 0.01), (.globeUp, 0.1), (.other, 0.11)]) == 1)
+    #expect(taps([(down, 0), (.other, 0.05), (.globeUp, 0.1)]) == 0)
+    #expect(taps([(.globeDown(otherModifiers: true), 0), (.globeUp, 0.1)]) == 0)
+    #expect(taps([(down, 0), (.globeUp, 2)]) == 0)
+    #expect(taps([(.globeUp, 0)]) == 0)
+}

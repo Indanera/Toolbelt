@@ -6,7 +6,8 @@ import ServiceManagement
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let shelf = ShelfTool()
     private let awake = AwakeTool()
-    private lazy var tools: [any Tool] = [shelf, awake]
+    private let globe = GlobeTool()
+    private lazy var tools: [any Tool] = [shelf, awake, globe]
     private var statusItem: NSStatusItem?
     private var filesAtLaunch: [URL] = []
 
